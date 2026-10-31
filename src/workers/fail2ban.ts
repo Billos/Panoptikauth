@@ -6,6 +6,7 @@ import { Gotify } from "../gotify"
 import { Fail2BanBody } from "../middleware/fail2banParameters"
 
 const QUEUE_NAME = "fail2ban-notify"
+const MAX_LISTED_IPS = 200
 
 export function startFail2banWorker(): void {
   const queue = new Queue(QUEUE_NAME, { connection: getBullMQRedis() })
@@ -29,12 +30,15 @@ export function startFail2banWorker(): void {
       const parsed: Fail2BanBody[] = entries.map((e) => JSON.parse(e) as Fail2BanBody)
 
       const title = `🚫 Fail2ban: ${parsed.length} IP(s) banned`
-      const message = parsed
-        .map(
-          (entry) =>
-            `- **${entry.ip}** banned ${entry.time} (jail: ${entry.jail}, timestamp: ${entry.timestamp}, failures: ${entry.failures})`,
-        )
-        .join("\n")
+      const message =
+        parsed.length > MAX_LISTED_IPS
+          ? `More than ${MAX_LISTED_IPS} IPs banned at once, fail2ban most likely restarted.`
+          : parsed
+              .map(
+                (entry) =>
+                  `- **${entry.ip}** banned ${entry.time} (jail: ${entry.jail}, timestamp: ${entry.timestamp}, failures: ${entry.failures})`,
+              )
+              .join("\n")
 
       const gotifyUrl = process.env.GOTIFY_URL
       const gotifyToken = process.env.GOTIFY_FAIL2BAN_APP_TOKEN

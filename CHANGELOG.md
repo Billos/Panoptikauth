@@ -1,3 +1,10 @@
+# [2.10.0](https://github.com/Billos/Panoptikauth/compare/2.9.0...2.10.0) (2026-10-31)
+
+
+### Features
+
+* Summarize fail2ban notifications for mass bans ([5b053c3](https://github.com/Billos/Panoptikauth/commit/5b053c3012871327177e4d05169a6970d4b1547c))
+
 # [2.9.0](https://github.com/Billos/Panoptikauth/compare/2.8.0...2.9.0) (2026-09-20)
 
 

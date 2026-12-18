@@ -1,4 +1,4 @@
-FROM node:26.1-alpine AS base
+FROM node:26.15.1-alpine AS base
 WORKDIR /app
 RUN npm install -g corepack
 RUN corepack enable

@@ -1,3 +1,10 @@
+## [2.10.1](https://github.com/Billos/Panoptikauth/compare/2.10.0...2.10.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* update node version ([4ed8287](https://github.com/Billos/Panoptikauth/commit/4ed8287c39ced8faebb7e6727b3ee55372562536))
+
 # [2.10.0](https://github.com/Billos/Panoptikauth/compare/2.9.0...2.10.0) (2026-10-31)
 
 
